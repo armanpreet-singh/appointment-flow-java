@@ -86,7 +86,8 @@ class HospitalApiIntegrationTest {
             .andExpect(status().isCreated())
             .andReturn().getResponse().getContentAsString();
 
-        long appointmentId = com.jayway.jsonpath.JsonPath.read(response, "$.id");
+        Number appointmentIdValue = com.jayway.jsonpath.JsonPath.read(response, "$.id");
+        long appointmentId = appointmentIdValue.longValue();
 
         mockMvc.perform(get("/api/appointments/" + appointmentId))
             .andExpect(status().isOk())
